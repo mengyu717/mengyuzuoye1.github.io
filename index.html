@@ -1,0 +1,1388 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>无标题文档</title>
+</head>
+
+<body><!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人知识库 - 网络与新媒体专业</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* 导航栏样式 */
+        header {
+            background-color: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4285f4;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: #5f6368;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #4285f4;
+        }
+        
+        /* 首页内容样式 */
+        .home-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .home-title {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: #4285f4;
+        }
+        
+        /* 首页导航栏样式 - 居中显示 */
+        .home-nav {
+            margin-bottom: 40px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .home-nav-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .home-nav-links li {
+            margin: 0 15px;
+        }
+        
+        .home-nav-links a {
+            color: #5f6368;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .home-nav-links a:hover {
+            color: #4285f4;
+            background-color: #f0f7ff;
+        }
+        
+        .search-box {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            font-size: 1rem;
+            outline: none;
+            transition: box-shadow 0.3s;
+        }
+        
+        .search-input:hover, .search-input:focus {
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+        }
+        
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            width: 100%;
+            max-width: 700px;
+        }
+        
+        .quick-link {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 25px 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .quick-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .quick-link-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #4285f4;
+        }
+        
+        .quick-link-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #3c4043;
+        }
+        
+        .quick-link-desc {
+            font-size: 0.9rem;
+            color: #5f6368;
+        }
+        
+        /* 内容页面样式 */
+        .content-section {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-right: 15px;
+            color: #4285f4;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #3c4043;
+        }
+        
+        /* 工具页面样式 */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .tool-card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tool-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #4285f4;
+        }
+        
+        .tool-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #3c4043;
+        }
+        
+        .tool-desc {
+            font-size: 0.95rem;
+            color: #5f6368;
+            margin-bottom: 15px;
+        }
+        
+        .view-btn {
+            display: inline-block;
+            background-color: #4285f4;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+        
+        .view-btn:hover {
+            background-color: #3367d6;
+        }
+        
+        /* 技巧详情样式 - 左右布局 */
+        .tips-layout {
+            display: flex;
+            min-height: 500px;
+        }
+        
+        .tips-sidebar {
+            width: 300px;
+            background-color: #f8f9fa;
+            border-right: 1px solid #eee;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .tips-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .tip-item {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background-color: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .tip-item:hover {
+            background-color: #e9f2ff;
+        }
+        
+        .tip-item.active {
+            background-color: #e9f2ff;
+            border-left-color: #4285f4;
+        }
+        
+        .tip-detail {
+            display: none;
+        }
+        
+        .tip-detail.active {
+            display: block;
+        }
+        
+        .tip-detail h3 {
+            color: #4285f4;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .tip-detail p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .tip-detail ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .tip-detail li {
+            margin-bottom: 8px;
+        }
+        
+        /* 作品展示样式 */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .work-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .work-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .work-img {
+            width: 100%;
+            height: 180px;
+            background-color: #f1f3f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5f6368;
+            font-size: 3rem;
+        }
+        
+        .work-content {
+            padding: 20px;
+        }
+        
+        .work-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #3c4043;
+        }
+        
+        .work-desc {
+            font-size: 0.9rem;
+            color: #5f6368;
+            margin-bottom: 15px;
+        }
+        
+        /* 详细内容样式 - 左右布局 */
+        .detail-layout {
+            display: flex;
+            min-height: 500px;
+        }
+        
+        .detail-sidebar {
+            width: 300px;
+            background-color: #f8f9fa;
+            border-right: 1px solid #eee;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .detail-main {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .detail-nav-item {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background-color: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .detail-nav-item:hover {
+            background-color: #e9f2ff;
+        }
+        
+        .detail-nav-item.active {
+            background-color: #e9f2ff;
+            border-left-color: #4285f4;
+        }
+        
+        .detail-section {
+            display: none;
+            margin-bottom: 30px;
+        }
+        
+        .detail-section.active {
+            display: block;
+        }
+        
+        .detail-section h3 {
+            color: #4285f4;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-section p {
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+        
+        .detail-section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .detail-section li {
+            margin-bottom: 5px;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: #f2f2f2;
+            padding: 20px 0;
+            text-align: center;
+            color: #5f6368;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .home-title {
+                font-size: 2.5rem;
+            }
+            
+            .home-nav-links {
+                flex-wrap: wrap;
+            }
+            
+            .home-nav-links li {
+                margin: 5px;
+            }
+            
+            .quick-links {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .tips-layout,
+            .detail-layout {
+                flex-direction: column;
+            }
+            
+            .tips-sidebar,
+            .detail-sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <div class="logo">个人知识库</div>
+            <ul class="nav-links">
+                <li><a href="#" data-target="home">首页</a></li>
+                <li><a href="#" data-target="tools">常用工具</a></li>
+                <li><a href="#" data-target="prompts">提示词</a></li>
+                <li><a href="#" data-target="works">我的作品</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 首页 -->
+    <section id="home" class="content-section active">
+        <div class="home-container">
+            <h1 class="home-title">个人知识库</h1>
+            
+            <!-- 首页导航栏 - 居中显示 -->
+            <nav class="home-nav">
+                <ul class="home-nav-links">
+                    <li><a href="#" data-target="home">首页</a></li>
+                    <li><a href="#" data-target="tools">常用工具</a></li>
+                    <li><a href="#" data-target="prompts">提示词</a></li>
+                    <li><a href="#" data-target="works">我的作品</a></li>
+                </ul>
+            </nav>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="搜索知识库内容...">
+            </div>
+            
+            <div class="quick-links">
+                <div class="quick-link" data-target="tools">
+                    <div class="quick-link-icon">🛠️</div>
+                    <h3 class="quick-link-title">常用工具</h3>
+                    <p class="quick-link-desc">网络与新媒体专业常用软件使用指南与技巧</p>
+                </div>
+                
+                <div class="quick-link" data-target="prompts">
+                    <div class="quick-link-icon">💡</div>
+                    <h3 class="quick-link-title">提示词</h3>
+                    <p class="quick-link-desc">AI工具提示词库与创意灵感</p>
+                </div>
+                
+                <div class="quick-link" data-target="works">
+                    <div class="quick-link-icon">🎨</div>
+                    <h3 class="quick-link-title">我的作品</h3>
+                    <p class="quick-link-desc">个人项目与作品展示</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 常用工具页面 -->
+    <section id="tools" class="content-section">
+        <div class="section-header">
+            <button class="back-btn">←</button>
+            <h2 class="section-title">常用工具</h2>
+        </div>
+        
+        <div class="tools-grid">
+            <div class="tool-card" data-tool="au">
+                <div class="tool-icon">🎵</div>
+                <h3 class="tool-title">Adobe Audition</h3>
+                <p class="tool-desc">专业音频编辑软件，用于播客制作、音频处理等。</p>
+                <div class="view-btn">查看技巧</div>
+            </div>
+            
+            <div class="tool-card" data-tool="ps">
+                <div class="tool-icon">🎨</div>
+                <h3 class="tool-title">Adobe Photoshop</h3>
+                <p class="tool-desc">图像处理与设计软件，用于海报设计、图片编辑等。</p>
+                <div class="view-btn">查看技巧</div>
+            </div>
+            
+            <div class="tool-card" data-tool="dw">
+                <div class="tool-icon">🌐</div>
+                <h3 class="tool-title">Adobe Dreamweaver</h3>
+                <p class="tool-desc">网页设计与开发工具，支持代码和可视化编辑。</p>
+                <div class="view-btn">查看技巧</div>
+            </div>
+            
+            <div class="tool-card" data-tool="pr">
+                <div class="tool-icon">📊</div>
+                <h3 class="tool-title">Adobe Premiere</h3>
+                <p class="tool-desc">视频编辑软件，用于短视频、宣传片制作等。</p>
+                <div class="view-btn">查看技巧</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AU技巧详情 -->
+    <section id="au-tips" class="content-section">
+        <div class="section-header">
+            <button class="back-btn" data-back="tools">←</button>
+            <h2 class="section-title">Adobe Audition 使用技巧</h2>
+        </div>
+        
+        <div class="tips-layout">
+            <div class="tips-sidebar">
+                <div class="tip-item active" data-tip="1">降噪处理</div>
+                <div class="tip-item" data-tip="2">多轨编辑</div>
+                <div class="tip-item" data-tip="3">自动语音对齐</div>
+                <div class="tip-item" data-tip="4">频谱频率显示</div>
+                <div class="tip-item" data-tip="5">音频修复</div>
+                <div class="tip-item" data-tip="6">批量处理</div>
+            </div>
+            
+            <div class="tips-content">
+                <div class="tip-detail active" data-tip="1">
+                    <h3>降噪处理</h3>
+                    <p>使用"效果"菜单中的"降噪/恢复"功能，可以消除录音中的背景噪音。</p>
+                    <p><strong>操作步骤：</strong></p>
+                    <ul>
+                        <li>选择一段只有噪音的样本</li>
+                        <li>捕捉噪声样本</li>
+                        <li>应用到整个音频</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>播客录制、访谈录音、环境音处理</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="2">
+                    <h3>多轨编辑</h3>
+                    <p>利用多轨会话功能，可以同时编辑多个音频轨道，添加背景音乐、音效和旁白。</p>
+                    <p><strong>操作步骤：</strong></p>
+                    <ul>
+                        <li>创建新的多轨会话</li>
+                        <li>导入音频文件到不同轨道</li>
+                        <li>调整每个轨道的音量和声像</li>
+                        <li>添加过渡效果和自动化</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>播客制作、音频广告、视频配音</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="3">
+                    <h3>自动语音对齐</h3>
+                    <p>在"编辑"菜单中使用"自动语音对齐"功能，可以自动检测和标记音频中的语音段落。</p>
+                    <p><strong>操作步骤：</strong></p>
+                    <ul>
+                        <li>选择需要处理的音频片段</li>
+                        <li>点击"编辑"菜单中的"自动语音对齐"</li>
+                        <li>调整检测敏感度参数</li>
+                        <li>应用并查看标记结果</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>访谈整理、演讲编辑、字幕制作</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="4">
+                    <h3>频谱频率显示</h3>
+                    <p>使用频谱频率显示功能，可以直观地看到音频的频率分布，便于识别和修复特定频率的问题。</p>
+                    <p><strong>操作步骤：</strong></p>
+                    <ul>
+                        <li>切换到频谱频率显示视图</li>
+                        <li>识别问题频率区域</li>
+                        <li>使用修复工具进行处理</li>
+                        <li>对比处理前后的效果</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>消除嗡嗡声、修复尖锐噪音、均衡音频频谱</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="5">
+                    <h3>音频修复</h3>
+                    <p>利用"修复"工具组中的功能，可以快速修复常见的音频问题。</p>
+                    <p><strong>操作步骤：</strong></p>
+                    <ul>
+                        <li>选择需要修复的音频片段</li>
+                        <li>使用"修复刷"工具涂抹问题区域</li>
+                        <li>应用自动修复算法</li>
+                        <li>手动调整修复参数</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>消除咔嗒声、修复爆音、减少嘶声</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="6">
+                    <h3>批量处理</h3>
+                    <p>使用批处理功能，可以对多个音频文件应用相同的效果和处理步骤。</p>
+                    <p><strong>操作步骤：</strong></p>
+                    <ul>
+                        <li>创建批处理任务列表</li>
+                        <li>设置处理步骤和参数</li>
+                        <li>选择输出格式和位置</li>
+                        <li>执行批处理任务</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>批量格式转换、统一音量标准化、批量降噪处理</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PS技巧详情 -->
+    <section id="ps-tips" class="content-section">
+        <div class="section-header">
+            <button class="back-btn" data-back="tools">←</button>
+
+            <h2 class="section-title">Adobe Photoshop 使用技巧</h2>
+        </div>
+        
+        <div class="tips-layout">
+            <div class="tips-sidebar">
+                <div class="tip-item active" data-tip="1">非破坏性编辑</div>
+                <div class="tip-item" data-tip="2">内容感知填充</div>
+                <div class="tip-item" data-tip="3">图层样式应用</div>
+                <div class="tip-item" data-tip="4">批处理操作</div>
+                <div class="tip-item" data-tip="5">智能对象</div>
+                <div class="tip-item" data-tip="6">蒙版技巧</div>
+            </div>
+            
+            <div class="tips-content">
+                <div class="tip-detail active" data-tip="1">
+                    <h3>非破坏性编辑</h3>
+                    <p>使用调整图层和智能对象进行非破坏性编辑，这样可以随时修改效果而不影响原始图像数据。</p>
+                    <p><strong>操作步骤：</strong></p>
+                    <ul>
+                        <li>使用调整图层而非直接应用效果</li>
+                        <li>将图层转换为智能对象</li>
+                        <li>使用图层蒙版而非擦除</li>
+                        <li>保存分层的PSD文件</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>图片调色、特效添加、设计修改</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="2">
+                    <h3>内容感知填充</h3>
+                    <p>利用内容感知填充工具可以快速移除图像中的不需要元素，软件会自动分析周围内容并智能填充选区。</p>
+                    <p><strong>操作步骤：</strong></p>
+                    <ul>
+                        <li>选择需要移除的区域</li>
+                        <li>使用内容感知填充工具</li>
+                        <li>调整填充参数和采样区域</li>
+                        <li>应用并检查填充效果</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>移除水印、删除不需要的人物、修复破损图像</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="3">
+                    <h3>图层样式应用</h3>
+                    <p>通过图层样式可以快速为文字和图形添加专业效果，且这些效果可以随时调整。</p>
+                    <p><strong>操作步骤：</strong></p>
+                    <ul>
+                        <li>双击图层打开图层样式面板</li>
+                        <li>选择需要的样式效果（投影、内阴影、外发光等）</li>
+                        <li>调整样式参数和颜色</li>
+                        <li>保存样式预设以便重复使用</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>文字特效、按钮设计、图标制作</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="4">
+                    <h3>批处理操作</h3>
+                    <p>使用"动作"面板记录操作步骤，然后通过批处理功能将这些操作应用到多个文件。</p>
+                    <p><strong>操作步骤：</strong></p>
+                    <ul>
+                        <li>打开动作面板并创建新动作</li>
+                        <li>记录操作步骤</li>
+                        <li>停止记录并保存动作</li>
+                        <li>使用批处理功能应用动作到多个文件</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>批量调整图片尺寸、统一添加水印、批量格式转换</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="5">
+                    <h3>智能对象</h3>
+                    <p>将图层转换为智能对象，可以在不损失质量的情况下多次变换，并且可以随时编辑原始内容。</p>
+                    <p><strong>操作步骤：</strong></p>
+                    <ul>
+                        <li>右键点击图层选择"转换为智能对象"</li>
+                        <li>对智能对象进行变换操作</li>
+                        <li>双击智能对象图标编辑原始内容</li>
+                        <li>保存更改并返回主文档</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>重复使用设计元素、保持图像质量、非破坏性编辑</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="6">
+                    <h3>蒙版技巧</h3>
+                    <p>使用图层蒙版可以非破坏性地隐藏或显示图层的部分内容，结合画笔工具可以创建平滑的过渡效果。</p>
+                    <p><strong>操作步骤：</strong></p>
+                    <ul>
+                        <li>为图层添加图层蒙版</li>
+                        <li>使用画笔工具在蒙版上绘制</li>
+                        <li>调整画笔硬度和不透明度</li>
+                        <li>使用渐变工具创建平滑过渡</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>图像合成、背景移除、特效制作</p>
+                </div>
+            </div>
+        </div>
+    </section>
+	<!-- DW技巧详情 -->
+<section id="dw-tips" class="content-section">
+    <div class="section-header">
+        <button class="back-btn" data-back="tools">←</button>
+        <h2 class="section-title">Adobe Dreamweaver 使用技巧</h2>
+    </div>
+    
+    <div class="tips-layout">
+        <div class="tips-sidebar">
+            <div class="tip-item active" data-tip="1">实时预览功能</div>
+            <div class="tip-item" data-tip="2">代码提示与自动完成</div>
+            <div class="tip-item" data-tip="3">响应式设计工具</div>
+            <div class="tip-item" data-tip="4">模板和库项目</div>
+            <div class="tip-item" data-tip="5">Git集成</div>
+            <div class="tip-item" data-tip="6">多光标编辑</div>
+        </div>
+        
+        <div class="tips-content">
+            <div class="tip-detail active" data-tip="1">
+                <h3>实时预览功能</h3>
+                <p>使用实时预览功能可以在编码时实时查看网页效果，无需手动刷新浏览器。</p>
+                <p><strong>操作步骤：</strong></p>
+                <ul>
+                    <li>打开"实时预览"面板</li>
+                    <li>选择目标浏览器和设备</li>
+                    <li>在代码视图中编辑时实时查看变化</li>
+                    <li>使用多屏预览同时查看不同设备效果</li>
+                </ul>
+                <p><strong>应用场景：</strong>网页开发调试、响应式设计测试</p>
+            </div>
+            
+            <div class="tip-detail" data-tip="2">
+                <h3>代码提示与自动完成</h3>
+                <p>利用Dreamweaver的智能代码提示功能，可以快速输入HTML、CSS和JavaScript代码。</p>
+                <p><strong>操作步骤：</strong></p>
+                <ul>
+                    <li>开始输入标签或属性名称</li>
+                    <li>使用Tab键或Enter键选择提示</li>
+                    <li>使用Ctrl+Space手动触发代码提示</li>
+                    <li>自定义代码提示库添加自定义代码片段</li>
+                </ul>
+                <p><strong>应用场景：</strong>快速编码、减少拼写错误</p>
+            </div>
+            
+            <div class="tip-detail" data-tip="3">
+                <h3>响应式设计工具</h3>
+                <p>使用内置的响应式设计工具，可以轻松创建适应不同屏幕尺寸的网页布局。</p>
+                <p><strong>操作步骤：</strong></p>
+                <ul>
+                    <li>打开"响应式"模式</li>
+                    <li>添加断点定义不同屏幕尺寸</li>
+                    <li>实时调整布局和样式</li>
+                    <li>预览在不同设备上的显示效果</li>
+                </ul>
+                <p><strong>应用场景：</strong>移动端网页设计、多设备兼容性测试</p>
+            </div>
+            
+            <div class="tip-detail" data-tip="4">
+                <h3>模板和库项目</h3>
+                <p>创建可重复使用的模板和库项目，可以保持网站设计的一致性。</p>
+                <p><strong>操作步骤：</strong></p>
+                <ul>
+                    <li>创建模板文件(.dwt)</li>
+                    <li>定义可编辑区域和锁定区域</li>
+                    <li>基于模板创建新页面</li>
+                    <li>更新模板时自动更新所有相关页面</li>
+                </ul>
+                <p><strong>应用场景：</strong>网站批量更新、保持设计一致性</p>
+            </div>
+            
+            <div class="tip-detail" data-tip="5">
+                <h3>Git集成</h3>
+                <p>利用内置的Git集成功能，可以直接在Dreamweaver中进行版本控制。</p>
+                <p><strong>操作步骤：</strong></p>
+                <ul>
+                    <li>连接Git仓库</li>
+                    <li>提交更改并添加注释</li>
+                    <li>查看文件修改历史</li>
+                    <li>解决代码冲突</li>
+                </ul>
+                <p><strong>应用场景：</strong>团队协作开发、版本控制管理</p>
+            </div>
+            
+            <div class="tip-detail" data-tip="6">
+                <h3>多光标编辑</h3>
+                <p>使用多光标编辑功能，可以同时在多个位置进行相同的编辑操作。</p>
+                <p><strong>操作步骤：</strong></p>
+                <ul>
+                    <li>按住Alt键点击创建多个光标</li>
+                    <li>使用Ctrl+D选择相同文本</li>
+                    <li>同时编辑多个相似代码块</li>
+                    <li>批量修改变量名或属性值</li>
+                </ul>
+                <p><strong>应用场景：</strong>批量代码修改、重复操作优化</p>
+            </div>
+        </div>
+    </div>
+</section>
+	<!-- PR技巧详情 -->
+<section id="pr-tips" class="content-section">
+    <div class="section-header">
+        <button class="back-btn" data-back="tools">←</button>
+        <h2 class="section-title">Adobe Premiere 使用技巧</h2>
+    </div>
+    
+    <div class="tips-layout">
+        <div class="tips-sidebar">
+            <div class="tip-item active" data-tip="1">多机位编辑</div>
+            <div class="tip-item" data-tip="2">动态链接</div>
+            <div class="tip-item" data-tip="3">调整图层</div>
+            <div class="tip-item" data-tip="4">键盘快捷键</div>
+            <div class="tip-item" data-tip="5">代理工作流</div>
+            <div class="tip-item" data-tip="6">音频轨道混合器</div>
+        </div>
+        
+        <div class="tips-content">
+            <div class="tip-detail active" data-tip="1">
+                <h3>多机位编辑</h3>
+                <p>使用多机位编辑功能，可以同步多个角度的视频素材，并通过简单的点击切换不同机位的画面。</p>
+                <p><strong>操作步骤：</strong></p>
+                <ul>
+                    <li>导入多机位素材</li>
+                    <li>创建多机位序列</li>
+                    <li>同步音频或时间码</li>
+                    <li>在多机位监视器中实时切换角度</li>
+                </ul>
+                <p><strong>应用场景：</strong>音乐会录制、访谈节目、多角度活动拍摄</p>
+            </div>
+            
+            <div class="tip-detail" data-tip="2">
+                <h3>动态链接</h3>
+                <p>利用动态链接功能，可以在Premiere和After Effects之间无缝切换，实时查看合成效果。</p>
+                <p><strong>操作步骤：</strong></p>
+                <ul>
+                    <li>在Premiere中选择素材</li>
+                    <li>右键选择"使用After Effects合成替换"</li>
+                    <li>在AE中进行特效制作</li>
+                    <li>返回Premiere实时查看效果</li>
+                </ul>
+                <p><strong>应用场景：</strong>复杂特效制作、动态图形设计</p>
+            </div>
+            
+            <div class="tip-detail" data-tip="3">
+                <h3>调整图层</h3>
+                <p>使用调整图层可以非破坏性地应用效果到多个剪辑，方便统一调整视频风格。</p>
+                <p><strong>操作步骤：</strong></p>
+                <ul>
+                    <li>新建调整图层</li>
+                    <li>放置在需要应用效果的视频轨道上方</li>
+                    <li>为调整图层添加效果</li>
+                    <li>调整效果参数影响下方所有视频</li>
+                </ul>
+                <p><strong>应用场景：</strong>统一颜色校正、批量添加滤镜</p>
+            </div>
+            
+            <div class="tip-detail" data-tip="4">
+                <h3>键盘快捷键</h3>
+                <p>熟练掌握常用键盘快捷键，可以显著提高编辑效率。</p>
+                <p><strong>常用快捷键：</strong></p>
+                <ul>
+                    <li>JKL键：倒放、播放、快进</li>
+                    <li>Q/W键：修剪剪辑开头/结尾</li>
+                    <li>C/V键：剃刀工具/选择工具</li>
+                    <li>Ctrl+K：在播放头位置切割剪辑</li>
+                </ul>
+                <p><strong>应用场景：</strong>快速编辑、提高工作效率</p>
+            </div>
+            
+            <div class="tip-detail" data-tip="5">
+                <h3>代理工作流</h3>
+                <p>使用代理工作流可以在编辑高分辨率素材时使用低分辨率代理文件，提高编辑流畅度。</p>
+                <p><strong>操作步骤：</strong></p>
+                <ul>
+                    <li>创建代理预设</li>
+                    <li>导入素材时自动生成代理</li>
+                    <li>编辑时切换到代理模式</li>
+                    <li>最终输出时切换回原始素材</li>
+                </ul>
+                <p><strong>应用场景：</strong>4K/8K视频编辑、性能优化</p>
+            </div>
+            
+            <div class="tip-detail" data-tip="6">
+                <h3>音频轨道混合器</h3>
+                <p>利用音频轨道混合器可以精确控制每个音频轨道的音量、声像和效果。</p>
+                <p><strong>操作步骤：</strong></p>
+                <ul>
+                    <li>打开音频轨道混合器面板</li>
+                    <li>调整各轨道音量和声像</li>
+                    <li>添加音频效果和EQ</li>
+                    <li>录制自动化混音</li>
+                </ul>
+                <p><strong>应用场景：</strong>专业音频混音、多轨道音频处理</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- 提示词页面 -->
+    <section id="prompts" class="content-section">
+        <div class="section-header">
+            <button class="back-btn">←</button>
+            <h2 class="section-title">提示词库</h2>
+        </div>
+        
+        <div class="tools-grid">
+            <div class="tool-card" data-prompt="chatgpt">
+                <div class="tool-icon">🤖</div>
+                <h3 class="tool-title">ChatGPT 提示词</h3>
+                <p class="tool-desc">内容创作、文案写作、创意构思等AI提示词模板。</p>
+                <div class="view-btn">查看提示词</div>
+            </div>
+            
+            <div class="tool-card" data-prompt="aiart">
+                <div class="tool-icon">🖼️</div>
+                <h3 class="tool-title">AI 绘画提示词</h3>
+                <p class="tool-desc">Midjourney、Stable Diffusion等AI绘画工具提示词。</p>
+                <div class="view-btn">查看提示词</div>
+            </div>
+            
+            <div class="tool-card" data-prompt="video">
+                <div class="tool-icon">🎬</div>
+                <h3 class="tool-title">视频脚本提示词</h3>
+                <p class="tool-desc">短视频、宣传片、教学视频等脚本创作提示词。</p>
+                <div class="view-btn">查看提示词</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ChatGPT提示词详情 -->
+    <section id="chatgpt-prompts" class="content-section">
+        <div class="section-header">
+            <button class="back-btn" data-back="prompts">←</button>
+            <h2 class="section-title">ChatGPT 提示词库</h2>
+        </div>
+        
+        <div class="tips-layout">
+            <div class="tips-sidebar">
+                <div class="tip-item active" data-tip="1">内容创作提示词</div>
+                <div class="tip-item" data-tip="2">社交媒体文案</div>
+                <div class="tip-item" data-tip="3">创意构思</div>
+                <div class="tip-item" data-tip="4">邮件写作</div>
+                <div class="tip-item" data-tip="5">报告总结</div>
+                <div class="tip-item" data-tip="6">翻译优化</div>
+            </div>
+            
+            <div class="tips-content">
+                <div class="tip-detail active" data-tip="1">
+                    <h3>内容创作提示词</h3>
+                    <p><strong>提示词模板：</strong></p>
+                    <p>"请为[主题]创作一篇800字左右的文章，要求结构清晰，包含引言、三个主要段落和结论。"</p>
+                    <p><strong>使用技巧：</strong></p>
+                    <ul>
+                        <li>明确指定文章长度和结构要求</li>
+                        <li>提供具体的关键词或主题方向</li>
+                        <li>指定目标受众和写作风格</li>
+                        <li>要求包含特定元素或观点</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>博客文章、新闻稿、产品介绍</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="2">
+                    <h3>社交媒体文案</h3>
+                    <p><strong>提示词模板：</strong></p>
+                    <p>"为[产品/服务]创作5条不同风格的社交媒体文案，适合在[平台]发布，每条不超过50字。"</p>
+                    <p><strong>使用技巧：</strong></p>
+                    <ul>
+                        <li>明确指定平台特点（微博、微信、抖音等）</li>
+                        <li>要求不同风格（幽默、专业、亲切等）</li>
+                        <li>包含相关话题标签</li>
+                        <li>指定目标受众和转化目标</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>产品推广、品牌宣传、活动预热</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="3">
+                    <h3>创意构思</h3>
+                    <p><strong>提示词模板：</strong></p>
+                    <p>"为[主题]提供10个创新的内容创意，包括短视频、文章和互动活动等形式。"</p>
+                    <p><strong>使用技巧：</strong></p>
+                    <ul>
+                        <li>明确创意数量和质量要求</li>
+                        <li>指定内容形式和平台</li>
+                        <li>要求包含执行步骤和预期效果</li>
+                        <li>提供竞品参考或行业趋势</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>内容策划、营销活动、产品创新</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="4">
+                    <h3>邮件写作</h3>
+                    <p><strong>提示词模板：</strong></p>
+                    <p>"写一封专业的商务邮件，主题是[主题]，收件人是[对象]，内容包括[要点]。"</p>
+                    <p><strong>使用技巧：</strong></p>
+                    <ul>
+                        <li>明确邮件类型和目的</li>
+                        <li>指定收件人身份和关系</li>
+                        <li>提供关键信息和要点</li>
+                        <li>要求适当的语气和格式</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>商务沟通、客户服务、合作邀请</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="5">
+                    <h3>报告总结</h3>
+                    <p><strong>提示词模板：</strong></p>
+                    <p>"将以下内容总结为300字左右的报告摘要，突出关键发现和建议：[内容]"</p>
+                    <p><strong>使用技巧：</strong></p>
+                    <ul>
+                        <li>明确总结长度和重点</li>
+                        <li>指定报告的结构要求</li>
+                        <li>强调关键数据和发现</li>
+                        <li>要求具体的行动建议</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>数据分析、项目总结、会议纪要</p>
+                </div>
+                
+                <div class="tip-detail" data-tip="6">
+                    <h3>翻译优化</h3>
+                    <p><strong>提示词模板：</strong></p>
+                    <p>"将以下中文内容翻译成英文，并确保语言自然流畅，符合目标读者的习惯：[中文内容]"</p>
+                    <p><strong>使用技巧：</strong></p>
+                    <ul>
+                        <li>指定目标语言和读者群体</li>
+                        <li>要求保持原文意思和风格</li>
+                        <li>提供专业术语和背景信息</li>
+                        <li>要求检查语法和表达流畅性</li>
+                    </ul>
+                    <p><strong>应用场景：</strong>文档翻译、网站本地化、跨文化沟通</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 我的作品页面 -->
+    <section id="works" class="content-section">
+        <div class="section-header">
+            <button class="back-btn">←</button>
+            <h2 class="section-title">我的作品</h2>
+        </div>
+        
+        <div class="works-grid">
+            <div class="work-card" data-work="marketing">
+                <div class="work-img">📱</div>
+                <div class="work-content">
+                    <h3 class="work-title">新媒体营销活动策划</h3>
+                    <p class="work-desc">为某品牌策划的社交媒体营销活动，包含内容策略、KOL合作和数据分析。</p>
+                    <div class="view-btn">查看详情</div>
+                </div>
+            </div>
+            
+            <div class="work-card" data-work="website">
+                <div class="work-img">🌐</div>
+                <div class="work-content">
+                    <h3 class="work-title">响应式网站设计</h3>
+                    <p class="work-desc">使用HTML、CSS和JavaScript开发的响应式网站，适配多种设备屏幕。</p>
+                    <div class="view-btn">查看详情</div>
+                </div>
+            </div>
+            
+            <div class="work-card" data-work="analysis">
+                <div class="work-img">📊</div>
+                <div class="work-content">
+                    <h3 class="work-title">数据分析报告</h3>
+                    <p class="work-desc">基于Google Analytics数据的用户行为分析报告，包含可视化图表和优化建议。</p>
+                    <div class="view-btn">查看详情</div>
+                </div>
+            </div>
+            
+            <div class="work-card" data-work="ui">
+                <div class="work-img">🎨</div>
+                <div class="work-content">
+                    <h3 class="work-title">UI/UX设计作品</h3>
+                    <p class="work-desc">使用Figma设计的移动应用界面，包含用户研究和交互设计流程。</p>
+                    <div class="view-btn">查看详情</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品详细内容 -->
+    <section id="work-detail" class="content-section">
+        <div class="section-header">
+            <button class="back-btn" data-back="works">←</button>
+            <h2 class="section-title" id="work-detail-title">作品详细内容</h2>
+        </div>
+        
+        <div class="detail-layout">
+            <div class="detail-sidebar">
+                <div class="detail-nav-item active" data-section="background">项目背景</div>
+                <div class="detail-nav-item" data-section="process">实施过程</div>
+                <div class="detail-nav-item" data-section="result">成果展示</div>
+                <div class="detail-nav-item" data-section="reflection">经验总结</div>
+            </div>
+            
+            <div class="detail-main">
+                <div class="detail-section active" data-section="background">
+                    <h3>项目背景</h3>
+                    <p>这里将展示项目的背景信息...</p>
+                    <ul>
+                        <li>项目目标与需求</li>
+                        <li>目标受众分析</li>
+                        <li>项目时间线与里程碑</li>
+                        <li>团队组成与分工</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section" data-section="process">
+                    <h3>实施过程</h3>
+                    <p>这里将展示项目的实施过程...</p>
+                    <ul>
+                        <li>创意构思与方案设计</li>
+                        <li>技术实现与工具使用</li>
+                        <li>遇到的问题与解决方案</li>
+                        <li>关键决策与调整</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section" data-section="result">
+                    <h3>成果展示</h3>
+                    <p>这里将展示项目的最终成果...</p>
+                    <ul>
+                        <li>成果截图与演示</li>
+                        <li>数据指标与效果评估</li>
+                        <li>用户反馈与评价</li>
+                        <li>经验总结与反思</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section" data-section="reflection">
+                    <h3>经验总结</h3>
+                    <p>这里将展示项目的经验总结...</p>
+                    <ul>
+                        <li>成功经验与可复用的方法</li>
+                        <li>遇到的挑战与解决方案</li>
+                        <li>技能提升与专业成长</li>
+                        <li>未来改进方向</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>个人知识库 &copy; 2025 | 网络与新媒体专业</p>
+    </footer>
+
+    <script>
+        // 导航功能
+        document.querySelectorAll('.nav-links a, .quick-link, .back-btn, .view-btn, .home-nav-links a').forEach(element => {
+            element.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const target = this.getAttribute('data-target');
+                const backTarget = this.getAttribute('data-back');
+                const tool = this.closest('.tool-card')?.getAttribute('data-tool');
+                const prompt = this.closest('.tool-card')?.getAttribute('data-prompt');
+                const work = this.closest('.work-card')?.getAttribute('data-work');
+                
+                // 隐藏所有内容区域
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // 根据点击的元素类型执行不同操作
+                if (target) {
+                    // 导航到目标页面
+                    document.getElementById(target).classList.add('active');
+                } else if (backTarget) {
+                    // 返回上一级页面
+                    document.getElementById(backTarget).classList.add('active');
+                } else if (this.classList.contains('back-btn') && !backTarget) {
+                    // 返回首页
+                    document.getElementById('home').classList.add('active');
+                } else if (tool) {
+                    // 显示工具技巧
+                    document.getElementById(`${tool}-tips`).classList.add('active');
+                    
+                    // 重置技巧详情中的活动状态
+                    document.querySelectorAll('.tip-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    document.querySelectorAll('.tip-detail').forEach(detail => {
+                        detail.classList.remove('active');
+                    });
+                    
+                    // 设置第一个技巧为活动状态
+                    const firstTip = document.querySelector(`#${tool}-tips .tip-item`);
+                    const firstDetail = document.querySelector(`#${tool}-tips .tip-detail`);
+                    if (firstTip && firstDetail) {
+                        firstTip.classList.add('active');
+                        firstDetail.classList.add('active');
+                    }
+                } else if (prompt) {
+                    // 显示提示词详情
+                    document.getElementById(`${prompt}-prompts`).classList.add('active');
+                    
+                    // 重置提示词详情中的活动状态
+                    document.querySelectorAll('.tip-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    document.querySelectorAll('.tip-detail').forEach(detail => {
+                        detail.classList.remove('active');
+                    });
+                    
+                    // 设置第一个提示词为活动状态
+                    const firstTip = document.querySelector(`#${prompt}-prompts .tip-item`);
+                    const firstDetail = document.querySelector(`#${prompt}-prompts .tip-detail`);
+                    if (firstTip && firstDetail) {
+                        firstTip.classList.add('active');
+                        firstDetail.classList.add('active');
+                    }
+                } else if (work) {
+                    // 显示作品详细内容
+                    document.getElementById('work-detail').classList.add('active');
+                    
+                    // 根据作品类型设置标题
+                    const titles = {
+                        'marketing': '新媒体营销活动策划',
+                        'website': '响应式网站设计',
+                        'analysis': '数据分析报告',
+                        'ui': 'UI/UX设计作品'
+                    };
+                    
+                    document.getElementById('work-detail-title').textContent = titles[work] || '作品详情';
+                    
+                    // 重置详细内容中的活动状态
+                    document.querySelectorAll('.detail-nav-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    document.querySelectorAll('.detail-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // 设置第一个部分为活动状态
+                    const firstNav = document.querySelector('#work-detail .detail-nav-item');
+                    const firstSection = document.querySelector('#work-detail .detail-section');
+                    if (firstNav && firstSection) {
+                        firstNav.classList.add('active');
+                        firstSection.classList.add('active');
+                    }
+                }
+            });
+        });
+        
+        // 搜索功能（简化版）
+        document.querySelector('.search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                alert('搜索功能开发中...');
+                this.value = '';
+            }
+        });
+        
+        // 技巧详情中的导航
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('tip-item')) {
+                const tipId = e.target.getAttribute('data-tip');
+                const container = e.target.closest('.content-section');
+                
+                // 更新活动状态
+                container.querySelectorAll('.tip-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                container.querySelectorAll('.tip-detail').forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                
+                e.target.classList.add('active');
+                container.querySelector(`.tip-detail[data-tip="${tipId}"]`).classList.add('active');
+            }
+        });
+        
+        // 作品详情中的导航
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('detail-nav-item')) {
+                const sectionId = e.target.getAttribute('data-section');
+                const container = e.target.closest('.content-section');
+                
+                // 更新活动状态
+                container.querySelectorAll('.detail-nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                container.querySelectorAll('.detail-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                e.target.classList.add('active');
+                container.querySelector(`.detail-section[data-section="${sectionId}"]`).classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
+</body>
+</html>
